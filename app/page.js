@@ -5,29 +5,34 @@ import { initializePayment } from "@/services/payments";
 
 export default async function Home() {
   const user = await getUser();
+
+  if (!user) {
+    return (
+      <main className="flex flex-col items-center justify-center min-h-screen p-4">
+        <p className="text-lg" style={{ color: "#94a3b8" }}>Please sign in to continue.</p>
+      </main>
+    );
+  }
+
   const { name, email, paid } = user;
 
-  console.log(user);
-
   return (
-    <main className='flex flex-col items-center p-4 justify-between gap-4 mx-auto sm:mx-0'>
-      <Greeting name={name} />
-      <div className='flex gap-4'>
+    <main className="home-page">
+      <h1 className="home-greeting"><Greeting name={name} /></h1>
+      <p className="home-email">Logged in as {email}</p>
+      <div className="home-actions">
         <form action={signOut}>
-          <button type='submit' className='p-2 rounded text-sm'>
-            Sign out
-          </button>
+          <button type="submit" className="btn-outline">Sign out</button>
         </form>
-        {paid || (
+        {paid ? null : (
           <form action={initializePayment}>
-            <button type='submit' className='p-2 border rounded text-sm'>
-              Get Premium
-            </button>
+            <button type="submit" className="btn-premium">Get Premium</button>
           </form>
         )}
       </div>
-      <p>You are logged in as ({email})</p>
-      <WeatherDashboard />
+      <div className="weather-card">
+        <WeatherDashboard />
+      </div>
     </main>
   );
 }

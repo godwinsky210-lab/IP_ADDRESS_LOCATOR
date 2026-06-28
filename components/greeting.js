@@ -9,5 +9,5 @@ export function Greeting({name}) {
         ? "Good afternoon"
         : "Good evening";
 
-  return <h1 className='text-2xl font-bold'>{greeting}, {name}!</h1>;
+  return <>{greeting}, {name}!</>;
 }

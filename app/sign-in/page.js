@@ -1,37 +1,26 @@
+"use client";
+
+import { useActionState } from "react";
 import { signInWithEmail } from "@/services/auth";
 import Link from "next/link";
 
-export default async function SignInPage() {
+const initialState = { error: null };
+
+export default function SignInPage() {
+  const [state, formAction, pending] = useActionState(signInWithEmail, initialState);
+
   return (
-    <div className='flex items-center justify-center h-screen'>
-      <form action={signInWithEmail} className='flex flex-col gap-4 w-[40%]'>
-        <h1 className='text-4xl font-extrabold text-center'>Login</h1>
-        <input
-          id='email'
-          name='email'
-          placeholder='exmaple@email.com'
-          type='email'
-          className='border rounded p-4'
-        />
-        <input
-          id='password'
-          name='password'
-          placeholder='Password'
-          minLength={8}
-          type='password'
-          className='border rounded p-4'
-        />
-        <button
-          type='submit'
-          className='bg-blue-500 text-white py-2 px-4 rounded'
-        >
-          Sign In
+    <div className="auth-page">
+      <form action={formAction} className="auth-form">
+        <h1>Login</h1>
+        {state?.error && <p className="auth-error">{state.error}</p>}
+        <input id="email" name="email" placeholder="example@email.com" type="email" />
+        <input id="password" name="password" placeholder="Password" minLength={8} type="password" />
+        <button type="submit" disabled={pending}>
+          {pending ? "Signing in..." : "Sign In"}
         </button>
-        <p className='text-center text-gray-600'>
-          Don't have an account?{" "}
-          <Link href='/sign-up' className='text-blue-500 hover:underline'>
-            Sign Up
-          </Link>
+        <p className="auth-link">
+          Don't have an account? <Link href="/sign-up">Sign Up</Link>
         </p>
       </form>
     </div>

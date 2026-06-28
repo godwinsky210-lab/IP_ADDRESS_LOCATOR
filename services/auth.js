@@ -74,22 +74,26 @@ export async function signUpWithEmail(formData) {
   redirect("/");
 }
 
-export async function signInWithEmail(formData) {
+export async function signInWithEmail(prevState, formData) {
   const email = formData.get("email");
   const password = formData.get("password");
 
-  const { account } = await createAdminClient();
+  try {
+    const { account } = await createAdminClient();
 
-  const session = await account.createEmailPasswordSession({
-    email,
-    password,
-  });
+    const session = await account.createEmailPasswordSession({
+      email,
+      password,
+    });
 
-  await createUserProfile(email);
+    await createUserProfile(email);
 
-  await setSession(session.secret);
+    await setSession(session.secret);
 
-  redirect("/");
+    redirect("/");
+  } catch (error) {
+    return { error: "User not found" };
+  }
 }
 
 export async function signOut() {

@@ -32,10 +32,11 @@ async function createUserProfile(email, name = "") {
     databaseId: appwriteConfig.databaseId,
     tableId: appwriteConfig.usersTableId,
     rowId: ID.unique(),
-    data: {
-      email,
-      name,
-    },
+      data: {
+        email,
+        name,
+        paid: false,
+      },
   });
 }
 

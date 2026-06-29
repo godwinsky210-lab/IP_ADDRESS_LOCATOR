@@ -1,10 +1,20 @@
+import { redirect } from "next/navigation";
 import IPLookup from "@/components/iplookup";
 import { getUser } from "@/services/auth";
 
 export const dynamic = "force-dynamic";
 
-export default async function PaymentsPage() {
+export default async function PaymentsPage({ searchParams: searchParamsPromise }) {
+  const searchParams = await searchParamsPromise;
   const user = await getUser();
+
+  if (!user) {
+    redirect("/sign-in");
+  }
+
+  if (!user.paid && searchParams?.success !== "true") {
+    redirect("/");
+  }
 
   return (
     <div id="services">

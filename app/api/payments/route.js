@@ -39,7 +39,7 @@ export async function GET(request) {
       );
     }
 
-    const { tables } = await createAdminClient();
+    const { tables, users } = await createAdminClient();
 
     const { rows } = await tables.listRows({
       databaseId: appwriteConfig.databaseId,
@@ -60,7 +60,19 @@ export async function GET(request) {
       data: { paid: true },
     });
 
-    return NextResponse.redirect(new URL("/payments?success=true", request.url));
+    const authUsers = await users.list([Query.equal("email", [email])]);
+    const redirectUrl = new URL("/payments?success=true", request.url);
+    const response = NextResponse.redirect(redirectUrl);
+    if (authUsers.users.length > 0) {
+      const session = await users.createSession(authUsers.users[0].$id);
+      response.cookies.set("aura-session", session.secret, {
+        path: "/",
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+      });
+    }
+    return response;
   } catch (error) {
     console.error("Paystack callback error:", error);
     return NextResponse.redirect(

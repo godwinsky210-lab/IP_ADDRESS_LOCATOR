@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Greeting } from "@/components/greeting";
 import WeatherDashboard from "@/components/weather-dashboard";
 import { getUser, signOut } from "@/services/auth";
@@ -24,7 +25,9 @@ export default async function Home() {
         <form action={signOut}>
           <button type="submit" className="btn-outline">Sign out</button>
         </form>
-        {paid ? null : (
+        {paid ? (
+          <Link href="/payments" className="btn-premium">Premium Services</Link>
+        ) : (
           <form action={initializePayment}>
             <button type="submit" className="btn-premium">Get Premium</button>
           </form>

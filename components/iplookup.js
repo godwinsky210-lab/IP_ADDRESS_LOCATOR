@@ -4,11 +4,13 @@ import { useState, useEffect } from "react";
 
 const HISTORY_KEY = "ip_history";
 const MAX_HISTORY = 10;
-const PRIVATE_MSG = "This is a private (local) IP address. Private IPs cannot be geolocated because they are only valid within a local network. Please enter a public IPv4 or IPv6 address instead.";
+const PRIVATE_MSG =
+  "This is a private (local) IP address. Private IPs cannot be geolocated because they are only valid within a local network. Please enter a public IPv4 or IPv6 address instead.";
 
 function isPrivateIP(ip) {
   const parts = ip.split(".").map(Number);
-  if (parts.length !== 4 || parts.some(p => isNaN(p) || p < 0 || p > 255)) return false;
+  if (parts.length !== 4 || parts.some((p) => isNaN(p) || p < 0 || p > 255))
+    return false;
   if (parts[0] === 10) return true;
   if (parts[0] === 127) return true;
   if (parts[0] === 169 && parts[1] === 254) return true;
@@ -65,7 +67,10 @@ export default function IPLookup() {
     setError("");
 
     const entry = { ip: query, time: Date.now(), result };
-    const updated = [entry, ...history.filter((h) => h.ip !== query)].slice(0, MAX_HISTORY);
+    const updated = [entry, ...history.filter((h) => h.ip !== query)].slice(
+      0,
+      MAX_HISTORY,
+    );
     setHistory(updated);
     saveHistory(updated);
   }
@@ -78,7 +83,10 @@ export default function IPLookup() {
       const res = await fetch(
         `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(data.city)}`,
       );
-      if (!res.ok) { setInsight("No info available for this city."); return; }
+      if (!res.ok) {
+        setInsight("No info available for this city.");
+        return;
+      }
       const wiki = await res.json();
       setInsight(wiki.extract || "No info available for this city.");
     } catch {
@@ -112,9 +120,15 @@ export default function IPLookup() {
           onKeyDown={(e) => e.key === "Enter" && searchIP()}
         />
         <button onClick={() => searchIP()}>
-          <svg className="inline w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-            <circle cx="12" cy="10" r="3"/>
+          <svg
+            className="inline w-4 h-4 mr-1.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+          >
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
           </svg>
           Search
         </button>
@@ -132,16 +146,30 @@ export default function IPLookup() {
       {data && (
         <>
           <div className="ip-result-header">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--accent)" strokeWidth="2">
-              <circle cx="12" cy="12" r="10"/>
-              <line x1="2" y1="12" x2="22" y2="12"/>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="var(--accent)"
+              strokeWidth="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
             </svg>
             <span>{data.ip}</span>
             <button className="copy-btn" onClick={copyIP}>
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              <svg
+                viewBox="0 0 24 24"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
               </svg>
               {copied ? "Copied!" : "Copy"}
             </button>
@@ -150,7 +178,9 @@ export default function IPLookup() {
           <div id="IP-Details">
             <div className="detail-box">
               <h4>🏳️ Country</h4>
-              <p>{data.flag} {data.country}</p>
+              <p>
+                {data.flag} {data.country}
+              </p>
             </div>
 
             <div className="detail-box">
@@ -175,10 +205,16 @@ export default function IPLookup() {
 
             <div className="detail-box">
               <h4>
-                <svg className="inline w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="4" y="2" width="16" height="20" rx="2"/>
-                  <line x1="9" y1="6" x2="15" y2="6"/>
-                  <circle cx="12" cy="14" r="3"/>
+                <svg
+                  className="inline w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <rect x="4" y="2" width="16" height="20" rx="2" />
+                  <line x1="9" y1="6" x2="15" y2="6" />
+                  <circle cx="12" cy="14" r="3" />
                 </svg>
                 City
               </h4>
@@ -187,9 +223,15 @@ export default function IPLookup() {
 
             <div className="detail-box">
               <h4>
-                <svg className="inline w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                  <circle cx="12" cy="10" r="3"/>
+                <svg
+                  className="inline w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
                 </svg>
                 Region
               </h4>
@@ -198,9 +240,15 @@ export default function IPLookup() {
 
             <div className="detail-box">
               <h4>
-                <svg className="inline w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <circle cx="12" cy="12" r="10"/>
-                  <polyline points="12 6 12 12 16 14"/>
+                <svg
+                  className="inline w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
                 </svg>
                 Timezone
               </h4>
@@ -209,10 +257,16 @@ export default function IPLookup() {
 
             <div className="detail-box">
               <h4>
-                <svg className="inline w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z"/>
-                  <circle cx="12" cy="9" r="2.5"/>
-                  <line x1="12" y1="11" x2="12" y2="17"/>
+                <svg
+                  className="inline w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z" />
+                  <circle cx="12" cy="9" r="2.5" />
+                  <line x1="12" y1="11" x2="12" y2="17" />
                 </svg>
                 Coordinates
               </h4>
@@ -231,7 +285,11 @@ export default function IPLookup() {
           )}
 
           <div style={{ textAlign: "center", marginTop: "20px" }}>
-            <button className="insight-btn" onClick={fetchInsight} disabled={insightLoading}>
+            <button
+              className="insight-btn"
+              onClick={fetchInsight}
+              disabled={insightLoading}
+            >
               {insightLoading ? "Loading..." : "🤖 AI Insight"}
             </button>
           </div>
@@ -248,21 +306,44 @@ export default function IPLookup() {
         <div className="history-section">
           <div className="history-header">
             <h3>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="12" cy="12" r="10"/>
-                <polyline points="12 6 12 12 16 14"/>
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
               </svg>
               Recent Searches
             </h3>
-            <button className="clear-btn" onClick={clearHistory}>Clear</button>
+            <button className="clear-btn" onClick={clearHistory}>
+              Clear
+            </button>
           </div>
           <div className="history-list">
             {history.map((entry) => (
-              <div key={entry.time} className="history-item" onClick={() => { setIp(entry.ip); searchIP(entry.ip); }}>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="var(--accent)" strokeWidth="2">
-                  <circle cx="12" cy="12" r="10"/>
-                  <line x1="2" y1="12" x2="22" y2="12"/>
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              <div
+                key={entry.time}
+                className="history-item"
+                onClick={() => {
+                  setIp(entry.ip);
+                  searchIP(entry.ip);
+                }}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="var(--accent)"
+                  strokeWidth="2"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                 </svg>
                 {entry.ip}
               </div>

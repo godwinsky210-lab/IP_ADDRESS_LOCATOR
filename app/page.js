@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Greeting } from "@/components/greeting";
-import WeatherDashboard from "@/components/weather-dashboard";
 import { getUser, signOut } from "@/services/auth";
 import { initializePayment } from "@/services/payments";
 
@@ -49,9 +48,6 @@ export default async function Home() {
             <button type="submit" className="btn-premium">Get Premium</button>
           </form>
         )}
-      </div>
-      <div className="weather-card">
-        <WeatherDashboard />
       </div>
     </main>
   );
